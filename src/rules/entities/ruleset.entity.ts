@@ -2,7 +2,7 @@ import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { RuleEntity } from "./rule.entity";
 import { IRuleSet } from "../types/interfaces";
 
-@Entity('rule')
+@Entity('rule_set')
 export default class RuleSetEntity implements IRuleSet {
 
 	@PrimaryGeneratedColumn('increment')
