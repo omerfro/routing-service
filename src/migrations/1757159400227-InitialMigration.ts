@@ -10,7 +10,7 @@ export class InitialMigration1757159400227 implements MigrationInterface {
 
         // RuleSet table
         await queryRunner.query(`
-            CREATE TABLE "rule_set_entity" (
+            CREATE TABLE "rule_set" (
                 "id" SERIAL PRIMARY KEY,
                 "name" varchar NOT NULL,
                 "active" boolean NOT NULL,
@@ -22,25 +22,25 @@ export class InitialMigration1757159400227 implements MigrationInterface {
 
         // Rule table
         await queryRunner.query(`
-            CREATE TABLE "rule_entity" (
+            CREATE TABLE "rule" (
                 "id" SERIAL PRIMARY KEY,
                 "memberId" varchar NOT NULL,
                 "first_seen" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 "last_seen" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 "rulesetId" integer,
-                CONSTRAINT "FK_rule_ruleset" FOREIGN KEY ("rulesetId") REFERENCES "rule_set_entity"("id") ON DELETE CASCADE
+                CONSTRAINT "FK_rule_ruleset" FOREIGN KEY ("rulesetId") REFERENCES "rule_set"("id") ON DELETE CASCADE
             )
         `);
 
         // Statement table
         await queryRunner.query(`
-            CREATE TABLE "statement_entity" (
+            CREATE TABLE "statement" (
                 "id" SERIAL PRIMARY KEY,
                 "field" "field_enum" NOT NULL,
                 "operator" "operator_enum" NOT NULL,
                 "value" varchar NOT NULL,
                 "ruleId" integer,
-                CONSTRAINT "FK_statement_rule" FOREIGN KEY ("ruleId") REFERENCES "rule_entity"("id") ON DELETE CASCADE
+                CONSTRAINT "FK_statement_rule" FOREIGN KEY ("ruleId") REFERENCES "rule"("id") ON DELETE CASCADE
             )
         `);
     }
