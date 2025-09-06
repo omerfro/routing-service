@@ -4,7 +4,7 @@ import { Field, Operator } from '../types/enums';
 import { IStatement } from '../types/interfaces';
 import { RuleEntity } from './rule.entity';
 
-@Entity()
+@Entity('statement')
 export class StatementEntity implements IStatement {
 	@PrimaryGeneratedColumn()
 	id: number;
