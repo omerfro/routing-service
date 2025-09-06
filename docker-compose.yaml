@@ -1,0 +1,22 @@
+# docker-compose.yml
+## run with docker-compose up -d
+## stop with docker-compose down
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15.4
+    container_name: my-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: omer
+      POSTGRES_PASSWORD: omer123
+      POSTGRES_DB: routing_service_dev
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+
