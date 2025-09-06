@@ -1,7 +1,6 @@
 import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import RuleSetEntity from './ruleset.entity';
-import { Field, Operator } from '../types/enums';
-import { IRule, IRuleSet } from '../types/interfaces';
+import { IRule } from '../types/interfaces';
 import { StatementEntity } from './statement.entity';
 
 @Entity('rule')
