@@ -35,7 +35,7 @@ $ npm install
 
 ```bash
 # db initialization
-$ docker compose up -d db
+$ docker compose up -d postgres
 
 # development
 $ npm run start
