@@ -22,8 +22,8 @@ export default class RuleSetEntity implements IRuleSet {
 	rules: RuleEntity[];
 
 	@Column({ name: 'created_at', type: 'timestamp without time zone', default: () => 'CURRENT_TIMESTAMP', nullable: false })
-	createdAt: number;
+	createdAt: Date;
 	
 	@Column({ name: 'updated_at', type: 'timestamp without time zone', default: () => 'CURRENT_TIMESTAMP', nullable: false })
-	updatedAt: number;
+	updatedAt: Date;
 }

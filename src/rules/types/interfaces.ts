@@ -8,10 +8,16 @@ export type IUpdateContactInput = {
 
 }
 
-export type ICreateRuleInput = {
+export type ICreateRuleSetInput = {
 	name: string;
+	active: boolean;
 	defaultMemberId: string;
-	rules: IRule[];
+	rules: ICreateRuleInput[];
+}
+
+export type ICreateRuleInput = {
+	statements: ICreateStatement[];
+	memberId: string;
 }
 
 export type IUpdateRuleInput = {
@@ -35,6 +41,12 @@ export type IRule = {
 	memberId: string;
 	firstSeen: number;
 	lastSeen: number;
+}
+
+export type ICreateStatement = {
+	field: Field;
+	operator: Operator;
+	value: string;
 }
 
 export type IStatement = {

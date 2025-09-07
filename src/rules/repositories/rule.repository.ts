@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { ICreateContactInput, ICreateRuleInput, IRuleSet, IUpdateRuleInput } from "../types/interfaces";
+import { ICreateRuleSetInput, IUpdateRuleInput } from "../types/interfaces";
 import RuleEntity from "../entities/ruleset.entity";
 
 @Injectable()
@@ -11,7 +11,7 @@ export class RuleRepository {
 		@InjectRepository(RuleEntity) private ruleRepository: Repository<RuleEntity>,
 	) {}
 
-	async createRule(entity: ICreateRuleInput): Promise<number> {
+	async createRule(entity: ICreateRuleSetInput): Promise<number> {
 		const now = Date.now();
 		const res = await this.ruleRepository.insert({
 			...entity,

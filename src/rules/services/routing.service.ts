@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { ICreateContactInput, ICreateRuleInput, IRule, IRuleSet, IUpdateRuleInput } from "../types/interfaces";
+import { ICreateContactInput, ICreateRuleInput, ICreateRuleSetInput, IRule, IRuleSet, IUpdateRuleInput } from "../types/interfaces";
 import { RuleRepository } from "../repositories/rule.repository";
 
 @Injectable()
@@ -12,7 +12,7 @@ export class RoutingService {
 		await this.ruleRepository.updateRule(input);
 	}
 
-	async create(input: ICreateRuleInput) {
+	async create(input: ICreateRuleSetInput) {
 		await this.ruleRepository.createRule(input);
 	}
 

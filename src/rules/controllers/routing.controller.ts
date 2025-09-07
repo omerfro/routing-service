@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, Patch, Post } from "@nestjs/common";
 import { RoutingService } from "../services/routing.service";
 import { ICreateContactInput, ICreateRuleInput, IUpdateRuleInput } from "../types/interfaces";
+import { CreateRuleSetInput } from "./inputs/createRuleSetInput";
 
 @Controller('rule')
 export default class RoutingController {
@@ -11,7 +12,7 @@ export default class RoutingController {
 
 	@Post('')
 	async createRule(
-		@Body() input: ICreateRuleInput,
+		@Body() input: CreateRuleSetInput,
 	) {
 		// input validation
 		try {
